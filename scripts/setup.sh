@@ -47,6 +47,18 @@ python -m pip install --quiet --upgrade pip
 python -m pip install --quiet -r requirements.txt || { echo "ERROR: Failed to install dependencies."; exit 1; }
 echo "Dependencies installed."
 
+# Create .env from template if missing.
+if [ ! -f ".env" ]; then
+  if [ -f ".env.example" ]; then
+    cp ".env.example" ".env"
+    echo "Created .env from .env.example."
+  else
+    echo "WARNING: .env.example not found; .env was not created."
+  fi
+else
+  echo ".env already exists."
+fi
+
 # Check configuration.
 if [ ! -f "resources/configuration.json" ]; then
   echo "WARNING: Create resources/configuration.json before running Akupara."

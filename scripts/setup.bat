@@ -102,6 +102,18 @@ if errorlevel 1 (
 echo Dependencies installed.
 
 echo.
+
+REM Create .env from template if missing.
+if not exist ".env" (
+  if exist ".env.example" (
+    copy /Y ".env.example" ".env" >nul
+    echo Created .env from .env.example.
+  ) else (
+    echo WARNING: .env.example not found; .env was not created.
+  )
+) else (
+  echo .env already exists.
+)
 echo Checking configuration...
 if not exist "resources\configuration.json" (
   echo WARNING: Create resources\configuration.json before running Akupara.
